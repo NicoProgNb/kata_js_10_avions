@@ -64,7 +64,6 @@ function dureeMoyenneVersParis() {
         .map(vol => dureeVol(vol))
 
     let total = 0
-
     dureeVolParis.forEach(dureeVolParis => {
         total += dureeVolParis
     })
@@ -72,12 +71,20 @@ function dureeMoyenneVersParis() {
     return total / dureeVolParis.length
 }
 
-
 // TODO 6 — Question 5
 // Le nombre de vols de chaque pilote.
 // Retourne un tableau d'objets { nomPil, nbVols }.
 function nombreDeVolsParPilote() {
+    const resultat = []
 
+    pilotes.forEach(pilote => {
+        resultat.push({
+            nomPil: pilote.nomPil,
+            nbVols: vols.filter(vol => vol.numPil === pilote.numPil).length
+        })
+    })
+
+    return resultat
 }
 
 
