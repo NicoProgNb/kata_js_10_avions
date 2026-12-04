@@ -12,7 +12,10 @@
 // Les numéros des pilotes en service et les villes de départ de leurs vols.
 // Retourne un tableau d'objets { numPil, villeDep }.
 function pilotesEtVillesDepart() {
-
+    return vols.map(vol => ({
+        numPil: vol.numPil,
+        villDep: vol.villeDep,
+    }))
 }
 
 
@@ -20,7 +23,11 @@ function pilotesEtVillesDepart() {
 // Les vols au départ d'Oslo allant à Paris et décollant avant 18 heures.
 // Retourne les vols entiers.
 function volsOsloParis() {
-
+    return vols.filter(vol => 
+        vol.villeDep === "Oslo" && 
+        vol.villeAr === "Paris" && 
+        vol.heureDep < 18
+    )
 }
 
 
