@@ -18,7 +18,6 @@ function pilotesEtVillesDepart() {
     }))
 }
 
-
 // TODO 2 — Question 2
 // Les vols au départ d'Oslo allant à Paris et décollant avant 18 heures.
 // Retourne les vols entiers.
@@ -30,20 +29,18 @@ function volsOsloParis() {
     )
 }
 
-
 // ---------- Partie 2 — Jointures et calculs ----------
 
 // TODO 3 — Les jointures
 // trouverPilote(3) retourne l'objet du pilote numéro 3.
 // trouverAvion(4) retourne l'objet de l'avion numéro 4.
 function trouverPilote(numPil) {
-
+    return pilotes.find(pilote => pilote.numPil === numPil)
 }
 
 function trouverAvion(numAvion) {
-
+    return avions.find(avion => avion.numAvion === numAvion)
 }
-
 
 // TODO 4 — Question 3
 // Les villes de départ des vols des pilotes habitant à Nice.
