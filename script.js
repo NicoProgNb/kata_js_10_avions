@@ -92,7 +92,18 @@ function nombreDeVolsParPilote() {
 // Le nom des pilotes qui ont volé sur un avion localisé à Paris,
 // chaque nom une seule fois. Retourne un tableau de noms.
 function pilotesAvionsDeParis() {
+    const resultat = []
 
+    vols.forEach(vol => {
+        const pilote = trouverPilote(vol.numPil)
+        const avion = trouverAvion(vol.numAvion)
+        
+        if(avion.loc === 'Paris' && !resultat.includes(pilote.nomPil)) {
+            resultat.push(pilote.nomPil)
+        }
+    })
+
+    return resultat
 }
 
 
