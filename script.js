@@ -87,7 +87,6 @@ function nombreDeVolsParPilote() {
     return resultat
 }
 
-
 // TODO 7 — Question 6
 // Le nom des pilotes qui ont volé sur un avion localisé à Paris,
 // chaque nom une seule fois. Retourne un tableau de noms.
@@ -106,15 +105,22 @@ function pilotesAvionsDeParis() {
     return resultat
 }
 
-
 // TODO 8 — Question 7
 // Pour chaque avion, son nom et le nombre de vols effectués,
 // y compris les avions qui n'ont fait aucun vol.
 // Retourne un tableau d'objets { nomAvion, nbVols }.
 function nombreDeVolsParAvion() {
+    const resultat = []
 
+    avions.forEach(avion => {
+        resultat.push({
+            nomAvion: avion.nomAvion,
+            nbVols: vols.filter(vol => vol.numAvion === avion.numAvion).length
+        })
+    })
+
+    return resultat
 }
-
 
 // ---------- Affichages (ne pas modifier) ----------
 
