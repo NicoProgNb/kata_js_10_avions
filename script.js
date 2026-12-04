@@ -147,8 +147,17 @@ console.table(nombreDeVolsParAvion())
 
 
 // =====================================================
-// Questions de recul (réponds en commentaire ici)
-// 1.
-// 2.
-// 3.
+// Questions de recul :
+// =====================================================
+// 1. Pour la question 7, il fallait un LEFT JOIN en SQL pour garder le Concorde. En JS, l'as-tu perdu ? Explique pourquoi.
+
+// >> Pour la question 7, j'ai "logiquement" cherché à ajouté via push dans mon tableau result : pour chaque avion, son nom et son nb de vol. J'affiche donc un résultat pour chaque avion, le concorde apparait même si son nb de vol est à 0.
+// =====================================================
+// 2. Quelle question as-tu trouvée plus simple en SQL ? Et en JS ? Pourquoi, à ton avis ?
+
+// >> Le plus simple en SQL comme en JS, le plus simple a été la question 1. C'est logique car on affiche quasiment les tableaux Vol/vols presque tels quels. 
+// =====================================================
+// 3. Pour le TODO 7, tu as parcouru tous les vols, et pour chacun tu as cherché un avion et un pilote. Avec 9 vols, c'est instantané. Et avec un million de vols ? Fais le lien avec le cours sur la complexité de la S7.
+
+// >> Comme il y a un filter dans le forEach, il y a des boucles imbriquées, donc la durée d'execution peut très vite augmenter. 
 // =====================================================
