@@ -18,7 +18,6 @@ function pilotesEtVillesDepart() {
     }))
 }
 
-
 // TODO 2 — Question 2
 // Les vols au départ d'Oslo allant à Paris et décollant avant 18 heures.
 // Retourne les vols entiers.
@@ -30,65 +29,98 @@ function volsOsloParis() {
     )
 }
 
-
 // ---------- Partie 2 — Jointures et calculs ----------
 
 // TODO 3 — Les jointures
 // trouverPilote(3) retourne l'objet du pilote numéro 3.
 // trouverAvion(4) retourne l'objet de l'avion numéro 4.
 function trouverPilote(numPil) {
-
+    return pilotes.find(pilote => pilote.numPil === numPil)
 }
 
 function trouverAvion(numAvion) {
-
+    return avions.find(avion => avion.numAvion === numAvion)
 }
-
 
 // TODO 4 — Question 3
 // Les villes de départ des vols des pilotes habitant à Nice.
 // Retourne un tableau de villes.
 function villesDepartPilotesNice() {
-
+    return vols
+        .filter(vol => trouverPilote(vol.numPil).adresse === "Nice")
+        .map(vol => vol.villeDep)
 }
-
 
 // TODO 5 — Question 4
 // a. dureeVol(vol) retourne la durée d'un vol, en heures.
 // b. dureeMoyenneVersParis() retourne le temps moyen d'un vol à destination de Paris.
 function dureeVol(vol) {
-
+    return vol.heureAr - vol.heureDep
 }
 
 function dureeMoyenneVersParis() {
+    const dureeVolParis = vols
+        .filter(vol => vol.villeAr === 'Paris')
+        .map(vol => dureeVol(vol))
 
+    let total = 0
+    dureeVolParis.forEach(dureeVolParis => {
+        total += dureeVolParis
+    })
+
+    return total / dureeVolParis.length
 }
-
 
 // TODO 6 — Question 5
 // Le nombre de vols de chaque pilote.
 // Retourne un tableau d'objets { nomPil, nbVols }.
 function nombreDeVolsParPilote() {
+    const resultat = []
 
+    pilotes.forEach(pilote => {
+        resultat.push({
+            nomPil: pilote.nomPil,
+            nbVols: vols.filter(vol => vol.numPil === pilote.numPil).length
+        })
+    })
+
+    return resultat
 }
-
 
 // TODO 7 — Question 6
 // Le nom des pilotes qui ont volé sur un avion localisé à Paris,
 // chaque nom une seule fois. Retourne un tableau de noms.
 function pilotesAvionsDeParis() {
+    const resultat = []
 
+    vols.forEach(vol => {
+        const pilote = trouverPilote(vol.numPil)
+        const avion = trouverAvion(vol.numAvion)
+        
+        if(avion.loc === 'Paris' && !resultat.includes(pilote.nomPil)) {
+            resultat.push(pilote.nomPil)
+        }
+    })
+
+    return resultat
 }
-
 
 // TODO 8 — Question 7
 // Pour chaque avion, son nom et le nombre de vols effectués,
 // y compris les avions qui n'ont fait aucun vol.
 // Retourne un tableau d'objets { nomAvion, nbVols }.
 function nombreDeVolsParAvion() {
+    const resultat = []
 
+    avions.forEach(avion => {
+        resultat.push({
+            nomAvion: avion.nomAvion,
+            nbVols: vols.filter(vol => vol.numAvion === avion.numAvion).length
+        })
+    })
+
+    return resultat
 }
-
 
 // ---------- Affichages (ne pas modifier) ----------
 
